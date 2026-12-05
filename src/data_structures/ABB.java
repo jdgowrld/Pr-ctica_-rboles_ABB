@@ -103,21 +103,55 @@ public class ABB {
 
     // BLOQUE DANI: BÚSQUEDA CON NIVEL Y BUSCAR PADRE
 
-    public int buscarNivel(String palabra) {
+
+    //para usar este de buscar nivel tiene que poner el nodo en R y el nivel en 1
+    public int buscarNivel(Nodo n ,String palabra, int nivel ) {
         validarPalabra(palabra);
-        // TODO Dani: Implementar búsqueda recursiva empezando en nivel 1 desde raiz.
-        return -1;
+        if (n==null) {
+            return -1;
+        }
+
+        if (palabra.equalsIgnoreCase(n.info)){
+            return nivel;
+        }
+
+        if (palabra.compareToIgnoreCase(n.info)<0) {
+            return buscarNivel(n.izq, palabra , nivel +1);
+        } else {
+            return buscarNivel(n.der, palabra, nivel+1);
+        }
+
     }
 
-    public Nodo buscarPadre(String palabra) {
-        validarPalabra(palabra);
-        // TODO Dani: Retornar el nodo padre de 'palabra' (o null si es raiz o no existe)
-        // para apoyar el algoritmo de eliminación de Emi.
-        return null;
+    public Nodo buscarPadre(Nodo n, String palabra) {
+        if (n == null || palabra.equalsIgnoreCase(n.info)) {
+            return null;
+        }
+
+        if (palabra.compareToIgnoreCase(n.info) < 0) {
+            if (n.izq == null) {
+                return null;
+            }
+            if (palabra.equalsIgnoreCase(n.izq.info)) {
+                return n;
+            }
+            return buscarPadre(n.izq, palabra);
+        } else {
+            if (n.der == null) {
+                return null;
+            }
+            if (palabra.equalsIgnoreCase(n.der.info)) {
+                return n;
+            }
+            return buscarPadre(n.der, palabra);
+        }
     }
+
 
 
     // BLOQUE EMI: ELIMINAR (3 CASOS) Y MODIFICAR
+
+
 
     public boolean eliminar(String palabra) {
         validarPalabra(palabra);
