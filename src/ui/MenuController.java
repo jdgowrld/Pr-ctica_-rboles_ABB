@@ -117,7 +117,7 @@ public class MenuController {
             return;
         }
         String palabra = Validations.leerCadenaNoVacia(scanner, "Ingresa la palabra a buscar: ");
-        int nivel = arbol.buscarNivel(palabra);
+        int nivel = arbol.buscarNivel(arbol.raiz, palabra,1);
 
         if (nivel != -1) {
             System.out.println("La palabra '" + palabra + "' fue encontrada en el nivel: " + nivel);
