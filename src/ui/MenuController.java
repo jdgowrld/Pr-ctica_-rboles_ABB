@@ -20,47 +20,55 @@ public class MenuController {
             mostrarMenuPrincipal();
             opcion = Validations.leerEntero(scanner, "Elija una opcion: ");
 
-            switch (opcion) {
-                case 1 -> {
-                    manejarInicializarBorrar();
-                    Validations.pausarConEnter(scanner);
+            try {
+                switch (opcion) {
+                    case 1 -> {
+                        manejarInicializarBorrar();
+                        Validations.pausarConEnter(scanner);
+                    }
+                    case 2 -> {
+                        manejarMostrarArbol();
+                        Validations.pausarConEnter(scanner);
+                    }
+                    case 3 -> {
+                        manejarBuscar();
+                        Validations.pausarConEnter(scanner);
+                    }
+                    case 4 -> {
+                        manejarInsertar();
+                        Validations.pausarConEnter(scanner);
+                    }
+                    case 5 -> {
+                        manejarEliminar();
+                        Validations.pausarConEnter(scanner);
+                    }
+                    case 6 -> {
+                        manejarModificar();
+                        Validations.pausarConEnter(scanner);
+                    }
+                    case 7 -> {
+                        mostrarCreditos();
+                        Validations.pausarConEnter(scanner);
+                    }
+                    case 8 -> System.out.println("Saliendo del sistema de ABB. ¡Hasta luego!");
+                    default -> {
+                        System.out.println("Opcion no valida. Escoja un numero del 1 al 8.");
+                        Validations.pausarConEnter(scanner);
+                    }
                 }
-                case 2 -> {
-                    manejarMostrarArbol();
-                    Validations.pausarConEnter(scanner);
-                }
-                case 3 -> {
-                    manejarBuscar();
-                    Validations.pausarConEnter(scanner);
-                }
-                case 4 -> {
-                    manejarInsertar();
-                    Validations.pausarConEnter(scanner);
-                }
-                case 5 -> {
-                    manejarEliminar();
-                    Validations.pausarConEnter(scanner);
-                }
-                case 6 -> {
-                    manejarModificar();
-                    Validations.pausarConEnter(scanner);
-                }
-                case 7 -> {
-                    mostrarCreditos();
-                    Validations.pausarConEnter(scanner);
-                }
-                case 8 -> System.out.println("Saliendo del sistema de ABB. ¡Hasta luego, Bucio!");
-                default -> {
-                    System.out.println("Opcion no valida. Escoja un numero del 1 al 8.");
-                    Validations.pausarConEnter(scanner);
-                }
+            } catch (IllegalArgumentException e) {
+                System.out.println("Error de validacion: " + e.getMessage());
+                Validations.pausarConEnter(scanner);
+            } catch (Exception e) {
+                System.out.println("Error inesperado: " + e.getMessage());
+                Validations.pausarConEnter(scanner);
             }
         }
         scanner.close();
     }
 
     private void mostrarMenuPrincipal() {
-        System.out.println("=== GESTION DE ARBOL BINARIO DE BUSQUEDA (ABB) ===");
+        System.out.println(" GESTION DE ARBOL BINARIO DE BUSQUEDA (ABB) ");
         System.out.println("1. Inicializar / Borrar Arbol");
         System.out.println("2. Mostrar Arbol");
         System.out.println("3. Buscar");
@@ -83,7 +91,6 @@ public class MenuController {
 
     private void manejarMostrarArbol() {
         System.out.println("--- MOSTRAR ARBOL ---");
-        // Requisito: Advertir si está vacío ANTES de pedir el tipo de recorrido
         if (arbol.estaVacio()) {
             System.out.println("Aviso: El arbol esta vacio. No hay nodos para mostrar.");
             return;
@@ -96,9 +103,9 @@ public class MenuController {
 
         int tipo = Validations.leerEntero(scanner, "Opcion de recorrido: ");
         switch (tipo) {
-            case 1 -> arbol.mostrarPreOrder();
-            case 2 -> arbol.mostrarInOrder();
-            case 3 -> arbol.mostrarPostOrder();
+            case 1 -> System.out.println(arbol.mostrarPreOrder());
+            case 2 -> System.out.println(arbol.mostrarInOrder());
+            case 3 -> System.out.println(arbol.mostrarPostOrder());
             default -> System.out.println("Tipo de recorrido no valido.");
         }
     }
@@ -115,7 +122,7 @@ public class MenuController {
         if (nivel != -1) {
             System.out.println("La palabra '" + palabra + "' fue encontrada en el nivel: " + nivel);
         } else {
-            System.out.println("La palabra '" + palabra + "' no se encuentra en el ABB (o pendiente de implementar por Dani).");
+            System.out.println("La palabra '" + palabra + "' no se encuentra en el ABB (o pendiente de implementar).");
         }
     }
 
@@ -138,7 +145,7 @@ public class MenuController {
         if (eliminado) {
             System.out.println("La palabra '" + palabra + "' fue eliminada correctamente.");
         } else {
-            System.out.println("No se encontro la palabra '" + palabra + "' (o pendiente de implementar por Emi).");
+            System.out.println("No se encontro la palabra '" + palabra + "' (o pendiente de implementar).");
         }
     }
 
@@ -155,7 +162,7 @@ public class MenuController {
         if (modificado) {
             System.out.println("Palabra modificada y reordenada correctamente en el ABB.");
         } else {
-            System.out.println("No se pudo localizar '" + vieja + "' (o pendiente de implementar por Emi).");
+            System.out.println("No se pudo localizar '" + vieja + "' (o pendiente de implementar).");
         }
     }
 
@@ -165,6 +172,6 @@ public class MenuController {
         System.out.println("Integrantes:");
         System.out.println("- Juan Diego Arroyo Bucio [55420050]");
         System.out.println("- Daniel Martinez Rodriguez [25420122]");
-        System.out.println("- Emiliano Lara");
+        System.out.println("- Emiliano Lara [ ]");
     }
 }

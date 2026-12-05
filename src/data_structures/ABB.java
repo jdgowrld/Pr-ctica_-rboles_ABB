@@ -13,113 +13,123 @@ public class ABB {
         return this.raiz == null;
     }
 
-    // =========================================================
-    // BLOQUE BUCIO: INSERTAR, RECORRIDOS Y LIBERAR (POSTORDER)
-    // =========================================================
+    private void validarPalabra(String palabra) {
+        if (palabra == null || palabra.trim().isEmpty()) {
+            throw new IllegalArgumentException("La palabra no puede ser nula ni estar vacia.");
+        }
+    }
 
+
+    // BLOQUE BUCIO: INSERTAR, RECORRIDOS (SRP) Y LIBERAR (POSTORDER)
+    // =========================================================
     public void insertar(String palabra) {
+        validarPalabra(palabra);
         this.raiz = insertarRec(this.raiz, palabra);
     }
 
     private Nodo insertarRec(Nodo actual, String palabra) {
-        // Caso base: llegamos a una referencia nula, creamos el nuevo nodo
         if (actual == null) {
             return new Nodo(palabra);
         }
-
-        // Comparación ignorando mayúsculas/minúsculas, pero guardando 'palabra' intacta
+        // Orden alfabetico sin importar may/min conservando el texto original
         int comparacion = palabra.compareToIgnoreCase(actual.info);
 
         if (comparacion < 0) {
-            // Menor va a la izquierda
             actual.izq = insertarRec(actual.izq, palabra);
         } else {
-            // Mayor o igual (permite repetidos) va a la derecha
+            // Mayor o igual (permite elementos repetidos) va a la derecha
             actual.der = insertarRec(actual.der, palabra);
         }
 
         return actual;
     }
 
-    public void mostrarPreOrder() {
-        System.out.print("Recorrido PreOrder: ");
-        preOrderRec(this.raiz);
-        System.out.println();
+    public String mostrarPreOrder() {
+        StringBuilder sb = new StringBuilder("Recorrido PreOrder: ");
+        preOrderRec(this.raiz, sb);
+        return sb.toString().trim();
     }
 
-    private void preOrderRec(Nodo actual) {
+    private void preOrderRec(Nodo actual, StringBuilder sb) {
         if (actual != null) {
-            System.out.print("[" + actual.info + "] ");
-            preOrderRec(actual.izq);
-            preOrderRec(actual.der);
+            sb.append("[").append(actual.info).append("] ");
+            preOrderRec(actual.izq, sb);
+            preOrderRec(actual.der, sb);
         }
     }
 
-    public void mostrarInOrder() {
-        System.out.print("Recorrido InOrder (Ordenado): ");
-        inOrderRec(this.raiz);
-        System.out.println();
+    public String mostrarInOrder() {
+        StringBuilder sb = new StringBuilder("Recorrido InOrder (Ordenado): ");
+        inOrderRec(this.raiz, sb);
+        return sb.toString().trim();
     }
 
-    private void inOrderRec(Nodo actual) {
+    private void inOrderRec(Nodo actual, StringBuilder sb) {
         if (actual != null) {
-            inOrderRec(actual.izq);
-            System.out.print("[" + actual.info + "] ");
-            inOrderRec(actual.der);
+            inOrderRec(actual.izq, sb);
+            sb.append("[").append(actual.info).append("] ");
+            inOrderRec(actual.der, sb);
         }
     }
 
-    public void mostrarPostOrder() {
-        System.out.print("Recorrido PostOrder: ");
-        postOrderRec(this.raiz);
-        System.out.println();
+    public String mostrarPostOrder() {
+        StringBuilder sb = new StringBuilder("Recorrido PostOrder: ");
+        postOrderRec(this.raiz, sb);
+        return sb.toString().trim();
     }
 
-    private void postOrderRec(Nodo actual) {
+    private void postOrderRec(Nodo actual, StringBuilder sb) {
         if (actual != null) {
-            postOrderRec(actual.izq);
-            postOrderRec(actual.der);
-            System.out.print("[" + actual.info + "] ");
+            postOrderRec(actual.izq, sb);
+            postOrderRec(actual.der, sb);
+            sb.append("[").append(actual.info).append("] ");
         }
     }
 
     public void liberar() {
         liberarPostOrder(this.raiz);
-        this.raiz = null; // Al final la raíz queda en nulo
+        this.raiz = null;
     }
 
     private void liberarPostOrder(Nodo actual) {
         if (actual != null) {
             liberarPostOrder(actual.izq);
             liberarPostOrder(actual.der);
-            // Desconectamos referencias en PostOrder para liberar memoria
             actual.izq = null;
             actual.der = null;
         }
     }
 
-    // =========================================================
+
     // BLOQUE DANI: BÚSQUEDA CON NIVEL Y BUSCAR PADRE
-    // =========================================================
 
     public int buscarNivel(String palabra) {
+        validarPalabra(palabra);
         // TODO Dani: Implementar búsqueda recursiva empezando en nivel 1 desde raiz.
-        // Retornar el nivel si se encuentra, o -1 si no existe en el ABB.
         return -1;
     }
 
-    // =========================================================
+    public Nodo buscarPadre(String palabra) {
+        validarPalabra(palabra);
+        // TODO Dani: Retornar el nodo padre de 'palabra' (o null si es raiz o no existe)
+        // para apoyar el algoritmo de eliminación de Emi.
+        return null;
+    }
+
+
     // BLOQUE EMI: ELIMINAR (3 CASOS) Y MODIFICAR
-    // =========================================================
 
     public boolean eliminar(String palabra) {
+        validarPalabra(palabra);
         // TODO Emi: Implementar eliminación conservando orden (hoja, 1 hijo, 2 hijos con predecesor).
         // Retornar true si se eliminó, false si no se encontró.
         return false;
     }
 
     public boolean modificar(String palabraVieja, String palabraNueva) {
-        // TODO Emi: Verificar si existe/eliminar palabraVieja; si se elimina, insertar(palabraNueva).
+        validarPalabra(palabraVieja);
+        validarPalabra(palabraNueva);
+        // TODO Emi: Si eliminar(palabraVieja) es true -> insertar(palabraNueva) y retornar true.
         return false;
     }
 }
