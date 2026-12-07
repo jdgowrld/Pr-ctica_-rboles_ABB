@@ -172,6 +172,6 @@ public class MenuController {
         System.out.println("Integrantes:");
         System.out.println("- Juan Diego Arroyo Bucio [55420050]");
         System.out.println("- Daniel Martinez Rodriguez [25420122]");
-        System.out.println("- Emiliano Lara [ ]");
+        System.out.println("- Emiliano Lara [25420010]");
     }
 }
