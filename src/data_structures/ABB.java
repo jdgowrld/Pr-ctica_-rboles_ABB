@@ -155,15 +155,69 @@ public class ABB {
 
     public boolean eliminar(String palabra) {
         validarPalabra(palabra);
-        // TODO Emi: Implementar eliminación conservando orden (hoja, 1 hijo, 2 hijos con predecesor).
-        // Retornar true si se eliminó, false si no se encontró.
-        return false;
+        boolean[] eliminado = {false};
+        this.raiz = eliminarRec(this.raiz, palabra, eliminado);
+        return eliminado[0];
+    }
+
+    private Nodo eliminarRec(Nodo actual, String palabra, boolean[] eliminado) {
+        if (actual == null) {
+            return null;
+        }
+
+        int comparacion = palabra.compareToIgnoreCase(actual.info);
+
+        if (comparacion < 0) {
+            actual.izq = eliminarRec(actual.izq, palabra, eliminado);
+        } else if (comparacion > 0) {
+            actual.der = eliminarRec(actual.der, palabra, eliminado);
+        } else {
+            // Nodo encontrado
+            eliminado[0] = true;
+
+            // Caso 1: Nodo hoja (sin hijos)
+            if (actual.izq == null && actual.der == null) {
+                return null;
+            }
+
+            // Caso 2: Nodo con 1 solo hijo
+            if (actual.izq == null) {
+                return actual.der;
+            }
+            if (actual.der == null) {
+                return actual.izq;
+            }
+
+            // Caso 3: Nodo con 2 hijos -> sustituir por el predecesor
+            // (entrar una vez a la izquierda y bajar todo a la derecha)
+            Nodo predecesor = buscarPredecesor(actual.izq);
+            actual.info = predecesor.info;
+
+            // Eliminar el nodo predecesor que subimos
+            boolean[] descartado = {false};
+            actual.izq = eliminarRec(actual.izq, predecesor.info, descartado);
+        }
+
+        return actual;
+    }
+
+    private Nodo buscarPredecesor(Nodo subarbolIzq) {
+        Nodo actual = subarbolIzq;
+        while (actual.der != null) {
+            actual = actual.der;
+        }
+        return actual;
     }
 
     public boolean modificar(String palabraVieja, String palabraNueva) {
         validarPalabra(palabraVieja);
         validarPalabra(palabraNueva);
-        // TODO Emi: Si eliminar(palabraVieja) es true -> insertar(palabraNueva) y retornar true.
-        return false;
+
+        if (!eliminar(palabraVieja)) {
+            return false;
+        }
+
+        insertar(palabraNueva);
+        return true;
     }
 }
